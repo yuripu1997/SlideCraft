@@ -1,0 +1,15 @@
+[package]
+name = "slidecraft-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "slidecraft"
+path = "src/main.rs"
+
+[dependencies]
+slidecraft-ir = { path = "../ir" }
+slidecraft-ooxml = { path = "../ooxml" }
+slidecraft-probe = { path = "../probe" }
+tokio.workspace = true
+serde_json.workspace = true

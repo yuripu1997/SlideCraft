@@ -1,0 +1,150 @@
+.header {
+  height: 48px;
+  padding: 0 24px;
+  background-color: var(--sc-bg-surface);
+  border-bottom: 1px solid var(--sc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.brandName {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--sc-ink-primary);
+}
+
+.sep {
+  color: var(--sc-border-strong);
+  font-size: 13px;
+}
+
+.bundleName {
+  font-family: var(--sc-font-mono);
+  font-size: 12.5px;
+  color: var(--sc-ink-primary);
+}
+
+.popoverTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: var(--sc-radius-sm);
+  border: 1px solid transparent;
+  background-color: var(--sc-bg-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sc-ink-secondary);
+  cursor: pointer;
+}
+
+.popoverTrigger:hover {
+  background-color: var(--sc-bg-hover);
+  color: var(--sc-ink-primary);
+}
+
+.popoverContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 290px;
+}
+
+.popoverTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sc-ink-primary);
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--sc-radius-xs);
+  background-color: var(--sc-bg-subtle);
+  font-size: 11.5px;
+}
+
+.filePath {
+  font-family: var(--sc-font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileRole {
+  color: var(--sc-ink-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.entrySelect {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--sc-radius-sm);
+  border: 1px solid var(--sc-border-strong);
+  background-color: var(--sc-bg-surface);
+  font-size: 12px;
+}
+
+.rightActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rightLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sc-ink-secondary);
+  cursor: pointer;
+}
+
+.rightLink:hover {
+  color: var(--sc-ink-primary);
+}
+
+.updateDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--sc-accent);
+  display: inline-block;
+  margin-left: 1px;
+}

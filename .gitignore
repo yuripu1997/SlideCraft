@@ -1,0 +1,9 @@
+node_modules/
+dist/
+web/dist/
+output/
+target/
+test/
+*.log
+.DS_Store
+~$*

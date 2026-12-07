@@ -1,0 +1,8 @@
+[package]
+name = "slidecraft-omml"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+slidecraft-ir = { path = "../ir" }
+quick-xml.workspace = true

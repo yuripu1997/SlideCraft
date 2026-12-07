@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>04 - CSS Entrance Animations &amp; Cross-Slide Morph Transition</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #090d16;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #f8fafc;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(42px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes zoomInPop {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .slide {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #090d16 0%, #131c31 100%);
+      padding: 84px 104px;
+    }
+    .anim-title {
+      font-size: 62px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0;
+      animation: slideInLeft 0.7s ease-out 0.05s forwards;
+    }
+    .anim-sub {
+      font-size: 26px;
+      color: #94a3b8;
+      margin-top: 16px;
+      opacity: 0;
+      animation: fadeInUp 0.65s ease-out 0.2s forwards;
+    }
+    .stage-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-top: 84px;
+    }
+    .step-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: 26px;
+      padding: 44px 38px;
+      opacity: 0;
+    }
+    .step-card.s1 { animation: fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.35s forwards; }
+    .step-card.s2 { animation: fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) 0.55s forwards; }
+    .step-card.s3 { animation: zoomInPop 0.6s cubic-bezier(0.16,1,0.3,1) 0.75s forwards; }
+
+    .step-num {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .step-card h3 {
+      font-size: 32px;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+    .step-card p {
+      font-size: 21px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .morph-orb {
+      position: absolute;
+      right: 120px;
+      top: 76px;
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      opacity: 0;
+      animation: zoomInPop 0.6s ease-out 0.15s forwards;
+    }
+
+    /* Slide 2: Morph target layout */
+    .slide-two-layout {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 56px;
+      margin-top: 56px;
+      height: 700px;
+    }
+    .morph-hero-left {
+      border-radius: 32px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #0f172a;
+    }
+    .morph-hero-left h2 {
+      font-size: 46px;
+      font-weight: 800;
+    }
+    .morph-hero-left p {
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      justify-content: center;
+    }
+    .detail-item {
+      background: rgba(30, 41, 59, 0.85);
+      border-left: 6px solid #38bdf8;
+      border-radius: 18px;
+      padding: 32px 38px;
+    }
+    .detail-item h3 {
+      font-size: 28px;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+    .detail-item p {
+      font-size: 20px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide" data-slide-title="时间轴入场动画编译">
+    <div class="morph-orb" data-morph-id="core-engine-box">CORE</div>
+    <h1 class="anim-title" data-morph-id="deck-main-title">CSS 关键帧时间轴 → OOXML 动画树</h1>
+    <p class="anim-sub">稳态快进捕获 100% 终态坐标，同时将入场方向、缩放与延迟顺序无损写入 &lt;p:timing&gt;</p>
+
+    <div class="stage-cards">
+      <div class="step-card s1" data-morph-id="card-alpha">
+        <span class="step-num">DELAY 350ms</span>
+        <h3>01. 轨迹拦截与快进</h3>
+        <p>捕获 @keyframes 起始位移与透明度变化，随后快进至动画终点提取精确稳态排版。</p>
+      </div>
+      <div class="step-card s2">
+        <span class="step-num">DELAY 550ms</span>
+        <h3>02. 时间轴序列编排</h3>
+        <p>自动将 CSS animation-delay 转换为 PowerPoint 动画窗格中的连贯自动触发延迟链。</p>
+      </div>
+      <div class="step-card s3">
+        <span class="step-num">DELAY 750ms</span>
+        <h3>03. 跨页平滑切换</h3>
+        <p>识别同名 data-morph-id 锚点并写入 !! 命名规范与 p159:morph 平滑过渡标记。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide-title="跨页 Morph 平滑切换目标页" data-transition="morph">
+    <h1 class="anim-title" data-morph-id="deck-main-title" style="font-size: 48px; animation: none; opacity: 1;">平滑切换 (Morph)：同一对象跨页丝滑形变</h1>
+
+    <div class="slide-two-layout">
+      <div class="morph-hero-left" data-morph-id="core-engine-box">
+        <h2>CORE 引擎展开视图</h2>
+        <p>上一页右上角的徽章平滑放大并移动到左侧主视觉卡片（通过 !!core-engine-box 原生匹配）</p>
+      </div>
+
+      <div class="detail-list">
+        <div class="detail-item" data-morph-id="card-alpha">
+          <h3>继承自第一页卡片的平滑位移</h3>
+          <p>PowerPoint 2019 / Microsoft 365 / Keynote 打开后直接放映，即可看到跨页丝滑过渡动画。</p>
+        </div>
+        <div class="detail-item">
+          <h3>零手工调帧成本</h3>
+          <p>AI 生成 HTML 时只需给同一逻辑元素标注相同的 data-morph-id，编译器自动完成底层绑定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

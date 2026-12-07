@@ -1,0 +1,52 @@
+{
+  "name": "slidecraft-html2ppt",
+  "version": "0.1.0",
+  "description": "Commercial-grade HTML/Bundle slide deck to editable native OOXML PowerPoint (.pptx) platform",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "html2ppt": "./dist/cli.js"
+  },
+  "scripts": {
+    "build:web": "vite build --config web/vite.config.ts",
+    "build:server": "tsc",
+    "build": "npm run build:web && npm run build:server",
+    "dev": "tsx src/cli.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "studio": "node dist/cli.js studio",
+    "bench": "tsx src/cli.ts bench",
+    "test": "vitest run",
+    "tauri": "tauri",
+    "dev:desktop": "tauri dev",
+    "build:desktop": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "commander": "^12.1.0",
+    "fast-xml-parser": "^4.5.0",
+    "jszip": "^3.10.1",
+    "katex": "^0.16.11",
+    "lucide-react": "^0.468.0",
+    "playwright": "^1.49.1",
+    "pngjs": "^7.0.0",
+    "pptxgenjs": "^3.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "@types/node": "^22.10.2",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "echarts": "^5.6.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

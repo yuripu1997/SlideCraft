@@ -1,0 +1,14 @@
+[package]
+name = "slidecraft-ooxml"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+slidecraft-ir = { path = "../ir" }
+slidecraft-omml = { path = "../omml" }
+quick-xml.workspace = true
+zip.workspace = true
+sha2.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+serde.workspace = true

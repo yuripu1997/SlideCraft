@@ -1,0 +1,24 @@
+[package]
+name = "slidecraft-desktop"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+name = "slidecraft_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+slidecraft-ir = { path = "../crates/ir" }
+slidecraft-ooxml = { path = "../crates/ooxml" }
+slidecraft-probe = { path = "../crates/probe" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+base64 = { workspace = true }
+uuid = { workspace = true }

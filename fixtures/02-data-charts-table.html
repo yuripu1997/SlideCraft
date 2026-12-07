@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>02 - Data Visualization Charts &amp; Native Table Stress Test</title>
+  <script src="../node_modules/echarts/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #0f172a;
+    }
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      padding: 68px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-size: 50px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kpi-group {
+      display: flex;
+      gap: 24px;
+    }
+    .kpi-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 28px;
+      text-align: right;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .kpi-pill .num {
+      font-size: 32px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+    .kpi-pill .lbl {
+      font-size: 16px;
+      color: #64748b;
+    }
+    .main-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      flex: 1;
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #e2e8f0;
+      padding: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .panel-sub {
+      font-size: 18px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+    #revenue-chart {
+      width: 100%;
+      height: 580px;
+    }
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .svg-chart-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+    }
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 19px;
+    }
+    table.comp-table th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 14px 18px;
+    }
+    table.comp-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    table.comp-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    table.comp-table td.num-col,
+    table.comp-table th.num-col {
+      text-align: right;
+    }
+    .good {
+      color: #059669;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide" data-slide-title="数据可视化与原生表格还原">
+    <div class="top-bar">
+      <div>
+        <span class="tag">Q1-Q4 ENTERPRISE BENCHMARK</span>
+        <h1 class="title">图表运行时提取与原生表格高保真还原</h1>
+      </div>
+      <div class="kpi-group">
+        <div class="kpi-pill">
+          <div class="num">4.8x</div>
+          <div class="lbl">转换吞吐提升</div>
+        </div>
+        <div class="kpi-pill">
+          <div class="num">100%</div>
+          <div class="lbl">原生图表数据可编辑</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-cols">
+      <div class="panel">
+        <h2 class="panel-title">季度企业级幻灯片自动化生成量趋势 (ECharts 实例提取)</h2>
+        <p class="panel-sub">自动拦截 ECharts Option 并编译为 PowerPoint 原生柱状图，右键即可编辑底层 Excel 数值</p>
+        <div id="revenue-chart"></div>
+      </div>
+
+      <div class="right-stack">
+        <div class="panel">
+          <h2 class="panel-title">架构组件耗时占比 (SVG 语义文本剥离 + 矢量图层)</h2>
+          <div class="svg-chart-wrap">
+            <svg width="680" height="230" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="28" width="420" height="36" rx="8" fill="#e2e8f0" />
+              <rect x="20" y="28" width="336" height="36" rx="8" fill="#2563eb" />
+              <text x="456" y="53" font-size="20" font-weight="700" fill="#1e293b">浏览器几何测量 42%</text>
+
+              <rect x="20" y="92" width="420" height="36" rx="8" fill="#e2e8f0" />
+              <rect x="20" y="92" width="252" height="36" rx="8" fill="#7c3aed" />
+              <text x="456" y="117" font-size="20" font-weight="700" fill="#1e293b">局部壳层光栅化 33%</text>
+
+              <rect x="20" y="156" width="420" height="36" rx="8" fill="#e2e8f0" />
+              <rect x="20" y="156" width="168" height="36" rx="8" fill="#0d9488" />
+              <text x="456" y="181" font-size="20" font-weight="700" fill="#1e293b">OOXML 编译注入 25%</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel" style="flex: 1;">
+          <h2 class="panel-title">主流转换方案核心指标横向评测</h2>
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>技术方案</th>
+                <th>复杂光影还原</th>
+                <th>文字可编辑</th>
+                <th class="num-col">综合评分</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>整页截图方案 (Screenshot)</td>
+                <td>100% 像素一致</td>
+                <td>不可编辑 (0%)</td>
+                <td class="num-col">55.0</td>
+              </tr>
+              <tr>
+                <td>纯 DOM 简单映射</td>
+                <td>毛玻璃/渐变丢失</td>
+                <td>易换行跑版</td>
+                <td class="num-col">68.5</td>
+              </tr>
+              <tr>
+                <td><strong>混合分层 + OOXML 编译器</strong></td>
+                <td class="good">99%+ 视觉还原</td>
+                <td class="good">100% 原生可编辑</td>
+                <td class="num-col good">98.6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    if (typeof echarts !== 'undefined') {
+      const chart = echarts.init(document.getElementById('revenue-chart'), null, { renderer: 'canvas' });
+      chart.setOption({
+        animation: false,
+        color: ['#2563eb', '#7c3aed', '#10b981'],
+        legend: { top: 8, textStyle: { fontSize: 16, color: '#334155' } },
+        grid: { left: 60, right: 40, top: 60, bottom: 50 },
+        xAxis: {
+          type: 'category',
+          data: ['Q1 季度', 'Q2 季度', 'Q3 季度', 'Q4 季度'],
+          axisLabel: { fontSize: 16, color: '#475569' }
+        },
+        yAxis: {
+          type: 'value',
+          axisLabel: { fontSize: 16, color: '#475569' }
+        },
+        series: [
+          { name: 'AI 研发汇报页', type: 'bar', data: [120, 210, 340, 520] },
+          { name: '商业路演幻灯片', type: 'bar', data: [95, 165, 280, 460] },
+          { name: '技术架构图谱', type: 'line', data: [80, 150, 290, 490] }
+        ]
+      });
+    }
+  </script>
+</body>
+</html>

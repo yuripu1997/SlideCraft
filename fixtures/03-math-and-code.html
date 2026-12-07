@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>03 - KaTeX Math Equations &amp; Syntax Highlighted Code Block</title>
+  <link rel="stylesheet" href="../node_modules/katex/dist/katex.min.css" />
+  <script src="../node_modules/katex/dist/katex.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b1120;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #f1f5f9;
+    }
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      background: radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.18), transparent 40%),
+                  linear-gradient(135deg, #0b1120 0%, #111827 100%);
+      padding: 72px 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .header h1 {
+      font-size: 52px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .header p {
+      font-size: 24px;
+      color: #94a3b8;
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 42px;
+      flex: 1;
+    }
+    .math-column {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .formula-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      padding: 30px 36px;
+    }
+    .formula-label {
+      font-size: 20px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 16px;
+    }
+    .formula-box {
+      font-size: 30px;
+      color: #ffffff;
+      padding: 14px 0;
+    }
+    .formula-desc {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-top: 12px;
+    }
+    .code-window {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+    }
+    .code-topbar {
+      background: #1e293b;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+    }
+    .traffic-lights {
+      display: flex;
+      gap: 10px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+    .file-tab {
+      font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 18px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    pre.code-body {
+      padding: 34px 36px;
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 21px;
+      line-height: 1.72;
+      color: #e2e8f0;
+      white-space: pre;
+      flex: 1;
+    }
+    .tok-kw { color: #c084fc; font-weight: 700; }
+    .tok-fn { color: #38bdf8; }
+    .tok-type { color: #fbbf24; }
+    .tok-str { color: #34d399; }
+    .tok-num { color: #fb7185; }
+    .tok-cmt { color: #64748b; font-style: italic; }
+  </style>
+</head>
+<body>
+  <section class="slide" data-slide-title="原生数学公式与代码高亮编译">
+    <div class="header">
+      <h1>原生 OMML 数学公式与语法高亮代码块</h1>
+      <p>KaTeX MathML 直接编译为 PowerPoint 原生公式对象（可双击改上下标），代码块保留多色语法高亮与精确缩进</p>
+    </div>
+
+    <div class="workspace-grid">
+      <div class="math-column">
+        <div class="formula-card">
+          <div class="formula-label">01 / 缩放点积注意力机制 (Scaled Dot-Product Attention)</div>
+          <div id="eq-attention" class="formula-box" data-latex="\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V"></div>
+          <div class="formula-desc">支持分式、根号、上标转置与函数名正体直出原生 Office MathML。</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">02 / 正则化变分下界目标函数 (Variational Objective)</div>
+          <div id="eq-loss" class="formula-box" data-latex="\mathcal{L}(\theta) = \sum_{i=1}^{N} \left[ y_i \log \hat{y}_i + (1 - y_i)\log(1 - \hat{y}_i) \right] + \lambda \|\theta\|_2^2"></div>
+          <div class="formula-desc">大型求和上下限与括号伸缩在 PPT 公式编辑器中完全可调。</div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-label">03 / 二维旋转仿射变换矩阵 (Affine Matrix)</div>
+          <div id="eq-matrix" class="formula-box" data-latex="R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}"></div>
+          <div class="formula-desc">矩阵行列结构映射为原生 &lt;m:m&gt; 矩阵节点。</div>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-topbar">
+          <div class="traffic-lights">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="file-tab">compiler/typography-calibrator.ts</span>
+        </div>
+        <pre class="code-body"><code><span class="tok-cmt">// 锚点对称扩宽：消除跨平台字体折行并锁死对齐基准</span>
+<span class="tok-kw">export function</span> <span class="tok-fn">calibrateTextBox</span>(
+  rect: <span class="tok-type">BoundingBox</span>,
+  align: <span class="tok-type">TextAlign</span>,
+  lineCount: <span class="tok-type">number</span>
+): <span class="tok-type">BoundingBox</span> {
+  <span class="tok-kw">if</span> (lineCount &gt; <span class="tok-num">1</span>) <span class="tok-kw">return</span> rect;
+  <span class="tok-kw">const</span> buffer = rect.width * <span class="tok-num">0.06</span>;
+
+  <span class="tok-kw">if</span> (align === <span class="tok-str">'center'</span>) {
+    <span class="tok-kw">return</span> {
+      ...rect,
+      x: rect.x - buffer / <span class="tok-num">2</span>,
+      width: rect.width + buffer,
+    };
+  }
+  <span class="tok-kw">const</span> shift = align === <span class="tok-str">'right'</span> ? buffer : <span class="tok-num">0</span>;
+  <span class="tok-kw">return</span> { ...rect, x: rect.x - shift, width: rect.width + buffer };
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    if (typeof katex !== 'undefined') {
+      document.querySelectorAll('[data-latex]').forEach((el) => {
+        katex.render(el.getAttribute('data-latex'), el, {
+          displayMode: true,
+          throwOnError: false
+        });
+      });
+    }
+  </script>
+</body>
+</html>

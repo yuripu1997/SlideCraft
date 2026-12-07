@@ -1,0 +1,51 @@
+/**
+ * SlideCraft Design Tokens v3.0
+ * Synced 1:1 with Figma Collection `SlideCraft Tokens` (Mode: Warm Studio)
+ */
+:root {
+  /* Surfaces */
+  --sc-bg-paper: #faf9f7;
+  --sc-bg-surface: #ffffff;
+  --sc-bg-stage: #f2f1ee;
+  --sc-bg-subtle: #f5f4f1;
+  --sc-bg-hover: #ecebe6;
+  --sc-bg-warm-tint: #fdf3f0;
+  --sc-bg-danger-tint: #fef2f2;
+
+  /* Ink & Typography */
+  --sc-ink-primary: #141413;
+  --sc-ink-secondary: #575653;
+  --sc-ink-muted: #8a8984;
+  --sc-ink-inverse: #ffffff;
+
+  /* Brand & Status Accents (Restrained, zero AI purple) */
+  --sc-accent-vermilion: #d94e28;
+  --sc-accent-vermilion-hover: #c0411e;
+  --sc-status-ok: #15803d;
+  --sc-status-danger: #b91c1c;
+
+  /* Borders */
+  --sc-border-subtle: #e6e5e1;
+  --sc-border-strong: #d0cfc9;
+
+  /* Radii */
+  --sc-radius-xs: 4px;
+  --sc-radius-sm: 6px;
+  --sc-radius-md: 8px;
+  --sc-radius-lg: 10px;
+
+  /* Elevations */
+  --sc-shadow-xs: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --sc-shadow-panel: 0 1px 2px rgba(20, 20, 19, 0.04),
+    0 6px 16px -4px rgba(20, 20, 19, 0.04);
+  --sc-shadow-popover: 0 4px 12px -2px rgba(20, 20, 19, 0.08),
+    0 16px 32px -6px rgba(20, 20, 19, 0.12);
+  --sc-shadow-slide: 0 2px 6px rgba(20, 20, 19, 0.06),
+    0 20px 44px -10px rgba(20, 20, 19, 0.16);
+
+  /* Font Stacks */
+  --sc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --sc-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas,
+    monospace;
+}
