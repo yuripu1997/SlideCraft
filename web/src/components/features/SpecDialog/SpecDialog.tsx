@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { workspaceApi } from '../../../api/workspaceApi';
+import { useI18n } from '../../../i18n/LocaleContext';
 import { Button } from '../../ui/Button/Button';
 import styles from './SpecDialog.module.css';
 
@@ -10,16 +11,18 @@ interface SpecDialogProps {
 }
 
 export const SpecDialog: React.FC<SpecDialogProps> = ({ open, onClose }) => {
-  const [markdown, setMarkdown] = useState<string>('正在读取编写规范...');
+  const { t } = useI18n();
+  const [markdown, setMarkdown] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!open) return;
+    setMarkdown(t.specDialog.loading);
     workspaceApi
       .getSpecMarkdown()
       .then((res) => setMarkdown(res.promptMarkdown))
-      .catch(() => setMarkdown('无法加载规范内容，请稍后重试。'));
-  }, [open]);
+      .catch(() => setMarkdown(t.specDialog.loadError));
+  }, [open, t.specDialog.loading, t.specDialog.loadError]);
 
   useEffect(() => {
     if (!open) return;
@@ -48,25 +51,23 @@ export const SpecDialog: React.FC<SpecDialogProps> = ({ open, onClose }) => {
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="HTML 幻灯片编写规范"
+        aria-label={t.specDialog.title}
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles.header}>
           <div className={styles.titleGroup}>
-            <h2 className={styles.title}>HTML 幻灯片编写规范</h2>
-            <p className={styles.subtitle}>
-              在生成网页幻灯片时附带此规范，可获得最佳的可编辑还原效果
-            </p>
+            <h2 className={styles.title}>{t.specDialog.title}</h2>
+            <p className={styles.subtitle}>{t.specDialog.subtitle}</p>
           </div>
           <div className={styles.headerActions}>
             <Button variant="secondary" size="sm" onClick={handleCopy}>
               {copied ? <Check size={13} /> : <Copy size={13} />}
-              <span>{copied ? '已复制' : '复制规范'}</span>
+              <span>{copied ? t.specDialog.copiedBtn : t.specDialog.copyBtn}</span>
             </Button>
             <button
               type="button"
               className={styles.closeBtn}
-              aria-label="关闭窗口"
+              aria-label={t.specDialog.closeAria}
               onClick={onClose}
             >
               <X size={16} />

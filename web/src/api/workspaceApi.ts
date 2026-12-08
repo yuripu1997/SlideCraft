@@ -11,6 +11,7 @@ import type {
   SampleAttachment,
 } from '../types/domain';
 import { httpJson } from './httpClient';
+import { getActiveMessages } from '../i18n/LocaleContext';
 import {
   DesktopBrowserInfo,
   DesktopRuntimeInfo,
@@ -48,7 +49,7 @@ export const workspaceApi = {
   async pickCustomBrowserExecutable(): Promise<string | null> {
     if (!isTauriDesktop()) return null;
     const picked = await open({
-      title: '选择本机 Chrome / Edge / Chromium 可执行文件',
+      title: getActiveMessages().dialogs.pickBrowserTitle,
       multiple: false,
       directory: false,
     });
@@ -57,11 +58,12 @@ export const workspaceApi = {
 
   async pickLocalFile(): Promise<string | null> {
     if (!isTauriDesktop()) return null;
+    const d = getActiveMessages().dialogs;
     const picked = await open({
-      title: '选择 HTML 或 ZIP 工程文件',
+      title: d.pickFileTitle,
       multiple: false,
       directory: false,
-      filters: [{ name: 'HTML / ZIP 演示工程', extensions: ['html', 'htm', 'zip'] }],
+      filters: [{ name: d.pickFileFilterName, extensions: ['html', 'htm', 'zip'] }],
     });
     return typeof picked === 'string' ? picked : null;
   },
@@ -69,7 +71,7 @@ export const workspaceApi = {
   async pickLocalFolder(): Promise<string | null> {
     if (!isTauriDesktop()) return null;
     const picked = await open({
-      title: '选择包含 HTML 幻灯片的本地目录',
+      title: getActiveMessages().dialogs.pickFolderTitle,
       multiple: false,
       directory: true,
     });
@@ -107,7 +109,7 @@ export const workspaceApi = {
     path: string
   ): Promise<{ session: BundleSession; discovery: BundleDiscoveryResult }> {
     if (!isTauriDesktop()) {
-      return Promise.reject(new Error('仅桌面客户端支持直接读取本地文件路径'));
+      return Promise.reject(new Error(getActiveMessages().dialogs.desktopOnlyError));
     }
     return invoke('import_local_path', { path });
   },
@@ -184,7 +186,7 @@ export const workspaceApi = {
     };
     es.onerror = () => {
       es.close();
-      onError('与本地编译服务的流式连接已断开');
+      onError(getActiveMessages().stream.disconnected);
     };
     return () => es.close();
   },
@@ -215,7 +217,7 @@ export const workspaceApi = {
             ? err
             : err instanceof Error
               ? err.message
-              : '转换失败';
+              : getActiveMessages().stream.failed;
         onError(msg);
       });
       return () => {
@@ -232,7 +234,7 @@ export const workspaceApi = {
       })
       .catch((err: any) => {
         if (!cancelled) {
-          onError(err?.message || '无法创建转换任务');
+          onError(err?.message || getActiveMessages().stream.createFailed);
         }
       });
 
@@ -277,10 +279,11 @@ export const workspaceApi = {
       return null;
     }
 
+    const d = getActiveMessages().dialogs;
     const destPath = await save({
-      title: '保存原生 PowerPoint 文件',
+      title: d.savePptxTitle,
       defaultPath: defaultFileName || 'slidecraft-deck.pptx',
-      filters: [{ name: 'PowerPoint 演示文稿', extensions: ['pptx'] }],
+      filters: [{ name: d.savePptxFilterName, extensions: ['pptx'] }],
     });
     if (!destPath) return null;
 

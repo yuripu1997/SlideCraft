@@ -3260,7 +3260,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "slidecraft-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde_json",
  "slidecraft-ir",
@@ -3271,7 +3271,7 @@ dependencies = [
 
 [[package]]
 name = "slidecraft-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -3289,14 +3289,14 @@ dependencies = [
 
 [[package]]
 name = "slidecraft-ir"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "slidecraft-omml"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "quick-xml 0.37.5",
  "slidecraft-ir",
@@ -3304,7 +3304,7 @@ dependencies = [
 
 [[package]]
 name = "slidecraft-ooxml"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "quick-xml 0.37.5",
@@ -3318,7 +3318,7 @@ dependencies = [
 
 [[package]]
 name = "slidecraft-probe"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.22.1",
  "futures-util",

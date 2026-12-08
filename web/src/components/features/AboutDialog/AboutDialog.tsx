@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { APP_META } from '../../../config/appMeta';
+import { useI18n } from '../../../i18n/LocaleContext';
 import {
   openExternalUrl,
   UpdateCheckResult,
@@ -32,6 +33,8 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
   checkingUpdate,
   onCheckUpdate,
 }) => {
+  const { t } = useI18n();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -51,7 +54,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
         className={styles.dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="关于 SlideCraft"
+        aria-label={t.aboutDialog.ariaLabel}
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles.header}>
@@ -66,14 +69,14 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
                 <h2 className={styles.title}>{APP_META.name}</h2>
                 <span className={styles.versionPill}>v{APP_META.version}</span>
               </div>
-              <p className={styles.tagline}>{APP_META.tagline}</p>
+              <p className={styles.tagline}>{t.app.tagline}</p>
             </div>
           </div>
 
           <button
             type="button"
             className={styles.closeBtn}
-            aria-label="关闭窗口"
+            aria-label={t.aboutDialog.closeAria}
             onClick={onClose}
           >
             <X size={16} />
@@ -83,15 +86,15 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
         <div className={styles.body}>
           <div className={styles.metaGrid}>
             <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>当前版本</span>
+              <span className={styles.metaLabel}>{t.aboutDialog.currentVersion}</span>
               <span className={styles.metaValue}>v{APP_META.version} (Rust + Tauri 2)</span>
             </div>
             <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>作者</span>
+              <span className={styles.metaLabel}>{t.aboutDialog.author}</span>
               <span className={styles.metaValue}>{APP_META.author}</span>
             </div>
             <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>GitHub 仓库</span>
+              <span className={styles.metaLabel}>{t.aboutDialog.githubRepo}</span>
               <button
                 type="button"
                 className={styles.repoLink}
@@ -104,7 +107,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
               </button>
             </div>
             <div className={styles.metaRow}>
-              <span className={styles.metaLabel}>开源协议</span>
+              <span className={styles.metaLabel}>{t.aboutDialog.license}</span>
               <span className={styles.metaValue}>{APP_META.license} License</span>
             </div>
           </div>
@@ -119,27 +122,27 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
                 {checkingUpdate ? (
                   <>
                     <Loader2 size={14} className={styles.spinner} />
-                    <span>正在连接 GitHub 检查最新版本...</span>
+                    <span>{t.aboutDialog.checkingUpdate}</span>
                   </>
                 ) : updateResult?.status === 'update-available' ? (
                   <>
                     <Sparkles size={14} className={styles.statusNew} />
                     <span className={styles.statusNew}>
-                      发现新版本 v{updateResult.latestVersion}
+                      {t.aboutDialog.updateAvailable(updateResult.latestVersion || '')}
                     </span>
                   </>
                 ) : updateResult?.status === 'up-to-date' ? (
                   <>
                     <CheckCircle2 size={14} className={styles.statusOk} />
-                    <span>当前已是最新版本</span>
+                    <span>{t.aboutDialog.upToDate}</span>
                   </>
                 ) : updateResult?.status === 'error' ? (
                   <>
                     <AlertCircle size={14} className={styles.statusErr} />
-                    <span>更新检查失败</span>
+                    <span>{t.aboutDialog.checkFailed}</span>
                   </>
                 ) : (
-                  <span>版本更新</span>
+                  <span>{t.aboutDialog.updateTitle}</span>
                 )}
               </div>
 
@@ -150,15 +153,17 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
                 onClick={onCheckUpdate}
               >
                 <RefreshCw size={12} className={checkingUpdate ? styles.spinner : ''} />
-                <span>检查更新</span>
+                <span>{t.aboutDialog.checkNowBtn}</span>
               </Button>
             </div>
 
             {updateResult?.status === 'update-available' && (
               <>
                 <p className={styles.updateDesc}>
-                  GitHub 已发布 <strong>v{updateResult.latestVersion}</strong>（当前运行 v
-                  {updateResult.currentVersion}）。前往 Release 页面即可下载对应平台最新安装包。
+                  {t.aboutDialog.updateDescNew(
+                    updateResult.latestVersion || '',
+                    updateResult.currentVersion
+                  )}
                 </p>
                 {updateResult.releaseNotes && (
                   <pre className={styles.releaseNotes}>
@@ -176,7 +181,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
                     }
                   >
                     <Download size={13} />
-                    <span>前往 GitHub 下载新版</span>
+                    <span>{t.aboutDialog.downloadNewBtn}</span>
                   </Button>
                 </div>
               </>
@@ -184,20 +189,18 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
 
             {updateResult?.status === 'up-to-date' && (
               <p className={styles.updateDesc}>
-                已与 GitHub Releases 同步比对，当前 v{updateResult.currentVersion} 为最新稳定版。
+                {t.aboutDialog.updateDescOk(updateResult.currentVersion)}
               </p>
             )}
 
             {updateResult?.status === 'error' && (
               <p className={styles.updateDesc}>
-                {updateResult.errorMessage || '无法连接 GitHub，请稍后重试。'}
+                {updateResult.errorMessage || t.aboutDialog.updateDescErrFallback}
               </p>
             )}
           </div>
 
-          <div className={styles.footer}>
-            基于原生 Rust OOXML / OMML 编译器与本机浏览器 CDP 引擎构建
-          </div>
+          <div className={styles.footer}>{t.aboutDialog.footerNote}</div>
         </div>
       </div>
     </div>

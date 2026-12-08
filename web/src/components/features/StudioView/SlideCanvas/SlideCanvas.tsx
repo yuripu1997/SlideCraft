@@ -6,6 +6,7 @@ import {
   isTauriDesktop,
 } from '../../../../api/tauriRuntime';
 import type { CanvasViewMode } from '../../../../hooks/useWorkspaceController';
+import { useI18n } from '../../../../i18n/LocaleContext';
 import type {
   DiscoveredSlidePreview,
   ElementOverrideMode,
@@ -27,37 +28,6 @@ interface SlideCanvasProps {
   isProbingElements: boolean;
   elementOverrides: Record<string, ElementOverrideMode>;
   onApplyOverride: (targetKey: string, mode: ElementOverrideMode) => void;
-}
-
-const MODE_OPTIONS: Array<{ value: CanvasViewMode; label: string }> = [
-  { value: 'preview', label: '预览画面' },
-  { value: 'inspect', label: '元素微调' },
-  { value: 'live', label: '原网页运行' },
-];
-
-const OVERRIDE_OPTIONS: Array<{ mode: ElementOverrideMode; label: string }> = [
-  { mode: 'auto', label: '智能转为可编辑元素 (默认)' },
-  { mode: 'force-raster', label: '锁定为高清图片保留外观' },
-  { mode: 'exclude', label: '从导出的 PPT 中移除' },
-];
-
-function formatElementKind(kind: string): string {
-  switch (kind) {
-    case 'text':
-      return '可编辑文本';
-    case 'hybrid-shell':
-      return '卡片背景层';
-    case 'chart':
-      return '数据图表';
-    case 'math':
-      return '数学公式';
-    case 'table':
-      return '数据表格';
-    case 'svg':
-      return '矢量图形';
-    default:
-      return '页面图形';
-  }
 }
 
 function findSlideElementsInDoc(doc: Document): HTMLElement[] {
@@ -172,6 +142,36 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
   elementOverrides,
   onApplyOverride,
 }) => {
+  const { t } = useI18n();
+  const modeOptions: Array<{ value: CanvasViewMode; label: string }> = [
+    { value: 'preview', label: t.canvas.modePreview },
+    { value: 'inspect', label: t.canvas.modeInspect },
+    { value: 'live', label: t.canvas.modeLive },
+  ];
+  const overrideOptions: Array<{ mode: ElementOverrideMode; label: string }> = [
+    { mode: 'auto', label: t.canvas.overrideAuto },
+    { mode: 'force-raster', label: t.canvas.overrideRaster },
+    { mode: 'exclude', label: t.canvas.overrideExclude },
+  ];
+  const formatElementKind = (kind: string): string => {
+    switch (kind) {
+      case 'text':
+        return t.canvas.kind.text;
+      case 'hybrid-shell':
+        return t.canvas.kind.hybridShell;
+      case 'chart':
+        return t.canvas.kind.chart;
+      case 'math':
+        return t.canvas.kind.math;
+      case 'table':
+        return t.canvas.kind.table;
+      case 'svg':
+        return t.canvas.kind.svg;
+      default:
+        return t.canvas.kind.default;
+    }
+  };
+
   const frameRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const iframeLoadedUrlRef = useRef<string | null>(null);
@@ -382,13 +382,17 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
     <section className={styles.stageRoot}>
       <div className={styles.toolbar}>
         <SegmentedControl
-          options={MODE_OPTIONS}
+          options={modeOptions}
           value={canvasMode}
           onChange={onSwitchMode}
         />
         <span className={styles.pageMeta}>
-          第 {String(slidePosition).padStart(2, '0')} /{' '}
-          {String(totalSlides).padStart(2, '0')} 页 · {widthPx} × {heightPx} (16:9)
+          {t.canvas.pageMeta(
+            String(slidePosition).padStart(2, '0'),
+            String(totalSlides).padStart(2, '0'),
+            widthPx,
+            heightPx
+          )}
         </span>
       </div>
 
@@ -404,7 +408,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
               <iframe
                 key={liveUrl}
                 ref={iframeRef}
-                title={slide.title || '原网页沙箱运行预览'}
+                title={slide.title || t.canvas.liveIframeTitle}
                 src={liveUrl}
                 sandbox="allow-scripts allow-same-origin"
                 onLoad={handleIframeLoad}
@@ -419,7 +423,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
           ) : (
             <img
               src={previewSrc}
-              alt={slide.title || '幻灯片画面预览'}
+              alt={slide.title || t.canvas.previewImgAlt}
               className={styles.slideImage}
             />
           )}
@@ -428,14 +432,14 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
             <div className={styles.inspectLayer}>
               {!isSlideChecked && (
                 <div className={styles.noticeBanner}>
-                  此页当前未勾选导出，勾选左侧复选框后可微调页面元素
+                  {t.canvas.uncheckedNotice}
                 </div>
               )}
 
               {isSlideChecked && isProbingElements && !inspectorSlide && (
                 <div className={styles.noticeBanner}>
                   <Loader2 size={14} className={styles.spinner} />
-                  <span>正在分析页面元素布局结构...</span>
+                  <span>{t.canvas.probingNotice}</span>
                 </div>
               )}
 
@@ -461,7 +465,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                       key={el.id}
                       type="button"
                       className={boxClasses}
-                      title={`${formatElementKind(el.kind)}：${el.summary}`}
+                      title={`${formatElementKind(el.kind)}: ${el.summary}`}
                       style={{
                         left: `${(el.rect.x / widthPx) * 100}%`,
                         top: `${(el.rect.y / heightPx) * 100}%`,
@@ -474,13 +478,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                       }}
                     >
                       {mode === 'force-raster' && (
-                        <span className={styles.overridePill}>图片保留</span>
+                        <span className={styles.overridePill}>{t.canvas.pillRaster}</span>
                       )}
                       {mode === 'exclude' && (
                         <span
                           className={`${styles.overridePill} ${styles.overridePillDanger}`}
                         >
-                          已移除
+                          {t.canvas.pillExcluded}
                         </span>
                       )}
                     </button>
@@ -502,13 +506,13 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                         className={styles.popoverSummary}
                         title={selectedElement.summary}
                       >
-                        {selectedElement.summary || '选中的页面元素'}
+                        {selectedElement.summary || t.canvas.selectedElementFallback}
                       </div>
                     </div>
                     <button
                       type="button"
                       className={styles.closeBtn}
-                      aria-label="关闭元素菜单"
+                      aria-label={t.canvas.closePopoverAria}
                       onClick={() => setSelectedElementId(null)}
                     >
                       <X size={13} />
@@ -516,7 +520,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
                   </div>
 
                   <div className={styles.optionList}>
-                    {OVERRIDE_OPTIONS.map((opt) => {
+                    {overrideOptions.map((opt) => {
                       const targetKey = `${inspectorSlide.index}:${selectedElement.id}`;
                       const currentMode: ElementOverrideMode =
                         elementOverrides[targetKey] || 'auto';
@@ -547,11 +551,9 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({
         </div>
 
         <div className={styles.footerHint}>
-          {canvasMode === 'preview' && '使用键盘 ↑ ↓ 键快速切换幻灯片'}
-          {canvasMode === 'inspect' &&
-            '点击画布上的元素，可单独锁定为高清图片或从导出的 PPT 中移除'}
-          {canvasMode === 'live' &&
-            '当前在隔离沙箱中运行原始网页，点击左侧缩略图会自动同步翻页'}
+          {canvasMode === 'preview' && t.canvas.footerPreview}
+          {canvasMode === 'inspect' && t.canvas.footerInspect}
+          {canvasMode === 'live' && t.canvas.footerLive}
         </div>
       </div>
     </section>

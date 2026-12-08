@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { useI18n } from '../../../i18n/LocaleContext';
 import type { BundleDiscoveryResult, BundleSession } from '../../../types/domain';
 import { Popover } from '../../ui/Popover/Popover';
 import styles from './AppHeader.module.css';
@@ -25,6 +26,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onOpenAbout,
   hasUpdateAvailable = false,
 }) => {
+  const { locale, toggleLocale, t } = useI18n();
+
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -49,7 +52,10 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                   onClick={toggle}
                 >
                   <span>
-                    入口: {discovery.activeEntryHtml} · {session.files.length} 个文件
+                    {t.header.entrySummary(
+                      discovery.activeEntryHtml,
+                      session.files.length
+                    )}
                   </span>
                   <ChevronDown size={13} />
                 </button>
@@ -57,21 +63,27 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             >
               {(close) => (
                 <div className={styles.popoverContent}>
-                  <div className={styles.popoverTitle}>已加载的工程资源列表</div>
+                  <div className={styles.popoverTitle}>
+                    {t.header.loadedAssetsTitle}
+                  </div>
                   <div className={styles.fileList}>
                     {session.files.map((f) => (
                       <div key={f.relativePath} className={styles.fileRow}>
                         <span className={styles.filePath} title={f.relativePath}>
                           {f.relativePath}
                         </span>
-                        <span className={styles.fileRole}>{f.roleTag}</span>
+                        <span className={styles.fileRole}>
+                          {t.header.fileRole[f.category] || f.roleTag}
+                        </span>
                       </div>
                     ))}
                   </div>
 
                   {session.htmlCandidates.length > 1 && (
                     <div>
-                      <div className={styles.popoverTitle}>切换入口页面：</div>
+                      <div className={styles.popoverTitle}>
+                        {t.header.switchEntryLabel}
+                      </div>
                       <select
                         className={styles.entrySelect}
                         value={
@@ -85,7 +97,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                         }}
                       >
                         <option value="">
-                          自动合并全部分页 ({session.orderedSlideHtmls.length} 页)
+                          {t.header.autoMergeAll(session.orderedSlideHtmls.length)}
                         </option>
                         {session.htmlCandidates.map((c) => (
                           <option key={c} value={c}>
@@ -106,11 +118,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         {isStudio ? (
           <button type="button" className={styles.rightLink} onClick={onBackToImport}>
             <ArrowLeft size={14} />
-            <span>导入其他文件</span>
+            <span>{t.header.importAnother}</span>
           </button>
         ) : (
           <button type="button" className={styles.rightLink} onClick={onOpenSpec}>
-            HTML 编写规范
+            {t.header.htmlSpec}
           </button>
         )}
 
@@ -118,10 +130,22 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           type="button"
           className={styles.rightLink}
           onClick={onOpenAbout}
-          title={hasUpdateAvailable ? '发现新版本可更新' : '关于 SlideCraft'}
+          title={hasUpdateAvailable ? t.header.aboutUpdateTooltip : t.header.aboutTooltip}
         >
-          <span>关于</span>
-          {hasUpdateAvailable && <span className={styles.updateDot} aria-label="发现新版本" />}
+          <span>{t.header.about}</span>
+          {hasUpdateAvailable && (
+            <span className={styles.updateDot} aria-label={t.header.aboutUpdateTooltip} />
+          )}
+        </button>
+
+        <button
+          type="button"
+          className={styles.langToggle}
+          onClick={toggleLocale}
+          title={t.header.switchLangTooltip}
+          aria-label={t.header.switchLangTooltip}
+        >
+          {locale === 'zh' ? 'EN' : '中文'}
         </button>
       </div>
     </header>

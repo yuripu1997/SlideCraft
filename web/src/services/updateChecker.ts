@@ -1,6 +1,7 @@
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { isTauriDesktop } from '../api/tauriRuntime';
 import { APP_META } from '../config/appMeta';
+import { getActiveMessages } from '../i18n/LocaleContext';
 
 export interface UpdateCheckResult {
   status: 'up-to-date' | 'update-available' | 'error';
@@ -69,7 +70,7 @@ export async function checkForGithubUpdate(): Promise<UpdateCheckResult> {
       return {
         status: 'error',
         currentVersion,
-        errorMessage: `GitHub 接口返回状态码 ${resp.status}，请稍后再试`,
+        errorMessage: getActiveMessages().aboutDialog.errStatus(resp.status),
       };
     }
 
@@ -107,7 +108,7 @@ export async function checkForGithubUpdate(): Promise<UpdateCheckResult> {
     return {
       status: 'error',
       currentVersion,
-      errorMessage: '无法连接 GitHub 检查更新，请确认当前网络状态',
+      errorMessage: getActiveMessages().aboutDialog.errNetwork,
     };
   }
 }

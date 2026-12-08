@@ -2,7 +2,7 @@ export async function httpJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
   const payload = await response.json();
   if (!response.ok || payload.error) {
-    throw new Error(payload.error || `请求异常 (HTTP ${response.status})`);
+    throw new Error(payload.error || `Request failed (HTTP ${response.status})`);
   }
   return payload as T;
 }

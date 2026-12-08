@@ -9,6 +9,7 @@ export interface DesktopRuntimeInfo {
   isDesktop: boolean;
   sandboxBaseUrl: string;
   browser: DesktopBrowserInfo | null;
+  systemLocale?: string | null;
 }
 
 export function isTauriDesktop(): boolean {

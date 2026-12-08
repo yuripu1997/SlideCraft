@@ -4,6 +4,7 @@ import { stringToBase64 } from '../../../api/httpClient';
 import { DesktopRuntimeInfo, isTauriDesktop } from '../../../api/tauriRuntime';
 import { workspaceApi } from '../../../api/workspaceApi';
 import { DroppedPayload, useFileDropReceiver } from '../../../hooks/useFileDropReceiver';
+import { useI18n } from '../../../i18n/LocaleContext';
 import type {
   BundleDiscoveryResult,
   BundleSession,
@@ -17,6 +18,7 @@ interface ImportViewProps {
 }
 
 export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
+  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<'upload' | 'paste'>('upload');
   const [rawHtml, setRawHtml] = useState('');
   const [samples, setSamples] = useState<SampleAttachment[]>([]);
@@ -43,12 +45,12 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
   const handleLocalPathImport = async (localPath: string) => {
     setErrorText(null);
     const label = localPath.split(/[\\/]/).filter(Boolean).pop() || localPath;
-    setBusyStatus(`正在读取本地路径 ${label} 并识别幻灯片分页...`);
+    setBusyStatus(t.importView.busyReadingLocal(label));
     try {
       const res = await workspaceApi.importLocalPath(localPath);
       onSessionReady(res.session, res.discovery);
     } catch (err: any) {
-      setErrorText(typeof err === 'string' ? err : err?.message || '本地路径解析失败');
+      setErrorText(typeof err === 'string' ? err : err?.message || t.importView.errLocalRead);
     } finally {
       setBusyStatus(null);
     }
@@ -56,7 +58,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
 
   const handleDroppedPayload = async (payload: DroppedPayload) => {
     setErrorText(null);
-    setBusyStatus(`正在加载 ${payload.bundleName} 并识别幻灯片分页...`);
+    setBusyStatus(t.importView.busyLoadingBundle(payload.bundleName));
     try {
       const res =
         payload.kind === 'zip'
@@ -64,7 +66,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
           : await workspaceApi.importEntries(payload.bundleName, payload.entries);
       onSessionReady(res.session, res.discovery);
     } catch (err: any) {
-      setErrorText(typeof err === 'string' ? err : err?.message || '文件解析失败');
+      setErrorText(typeof err === 'string' ? err : err?.message || t.importView.errParseFile);
     } finally {
       setBusyStatus(null);
     }
@@ -105,24 +107,24 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
       const updated = await workspaceApi.getRuntimeInfo(true);
       setRuntimeInfo(updated);
     } catch (err: any) {
-      setErrorText(typeof err === 'string' ? err : err?.message || '设置浏览器路径失败');
+      setErrorText(typeof err === 'string' ? err : err?.message || t.importView.errSetBrowser);
     }
   };
 
   const handlePasteSubmit = async () => {
     if (!rawHtml.trim()) {
-      setErrorText('请先输入或粘贴 HTML 代码');
+      setErrorText(t.importView.errEmptyPaste);
       return;
     }
     setErrorText(null);
-    setBusyStatus('正在渲染 HTML 源码并识别分页...');
+    setBusyStatus(t.importView.busyParsingHtml);
     try {
       const res = await workspaceApi.importEntries('pasted-slides.html', [
         { relativePath: 'index.html', contentBase64: stringToBase64(rawHtml) },
       ]);
       onSessionReady(res.session, res.discovery);
     } catch (err: any) {
-      setErrorText(err?.message || '源码解析失败');
+      setErrorText(typeof err === 'string' ? err : err?.message || t.importView.errParsePaste);
     } finally {
       setBusyStatus(null);
     }
@@ -130,12 +132,12 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
 
   const handleSampleClick = async (sample: SampleAttachment) => {
     setErrorText(null);
-    setBusyStatus(`正在载入 ${sample.fileName} ...`);
+    setBusyStatus(t.importView.busyLoadingSample(sample.fileName));
     try {
       const res = await workspaceApi.importSample(sample.id);
       onSessionReady(res.session, res.discovery);
     } catch (err: any) {
-      setErrorText(err?.message || '加载示例失败');
+      setErrorText(typeof err === 'string' ? err : err?.message || t.importView.errLoadSample);
     } finally {
       setBusyStatus(null);
     }
@@ -145,17 +147,13 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
     <main className={styles.stage}>
       <div className={styles.container}>
         <div>
-          <h1 className={styles.heading}>将网页演示转换为可编辑 PowerPoint</h1>
-          <p className={styles.subheading}>
-            导入 HTML 文件、ZIP 工程压缩包或本地目录，自动加载样式脚本并识别分页。
-          </p>
+          <h1 className={styles.heading}>{t.importView.heading}</h1>
+          <p className={styles.subheading}>{t.importView.subheading}</p>
         </div>
 
         {runtimeInfo?.isDesktop && !runtimeInfo.browser && (
           <div className={styles.errorBar}>
-            <span>
-              未自动检测到本机 Chrome / Edge 浏览器内核，请安装 Chrome / Edge 或手动指定可执行文件。
-            </span>{' '}
+            <span>{t.importView.browserMissingNotice}</span>{' '}
             <button
               type="button"
               onClick={() => void handlePickBrowserClick()}
@@ -169,7 +167,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
                 cursor: 'pointer',
               }}
             >
-              手动指定浏览器路径
+              {t.importView.pickBrowserBtn}
             </button>
           </div>
         )}
@@ -183,14 +181,14 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
               className={`${styles.tab} ${activeTab === 'upload' ? styles.tabActive : ''}`}
               onClick={() => setActiveTab('upload')}
             >
-              上传文件或文件夹
+              {t.importView.tabUpload}
             </button>
             <button
               type="button"
               className={`${styles.tab} ${activeTab === 'paste' ? styles.tabActive : ''}`}
               onClick={() => setActiveTab('paste')}
             >
-              粘贴 HTML 代码
+              {t.importView.tabPaste}
             </button>
           </div>
 
@@ -223,10 +221,8 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
                 </svg>
 
                 <div>
-                  <div className={styles.dropTitle}>将文件或项目文件夹拖入此处</div>
-                  <div className={styles.dropDesc}>
-                    支持 .html 单文件、含 JS / CSS / 图片资源的 .zip 压缩包或本地目录
-                  </div>
+                  <div className={styles.dropTitle}>{t.importView.dropTitle}</div>
+                  <div className={styles.dropDesc}>{t.importView.dropDesc}</div>
                 </div>
 
                 <input
@@ -275,14 +271,14 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
                     disabled={Boolean(busyStatus)}
                     onClick={() => void handlePickFileClick()}
                   >
-                    选择文件 (.html / .zip)
+                    {t.importView.pickFileBtn}
                   </Button>
                   <Button
                     variant="secondary"
                     disabled={Boolean(busyStatus)}
                     onClick={() => void handlePickFolderClick()}
                   >
-                    选择文件夹
+                    {t.importView.pickFolderBtn}
                   </Button>
                 </div>
               </div>
@@ -292,7 +288,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
                   className={styles.codeInput}
                   value={rawHtml}
                   onChange={(e) => setRawHtml(e.target.value)}
-                  placeholder="在此粘贴完整的 HTML 幻灯片源码..."
+                  placeholder={t.importView.pastePlaceholder}
                 />
                 <div className={styles.codeFooter}>
                   <Button
@@ -300,7 +296,7 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
                     disabled={Boolean(busyStatus)}
                     onClick={handlePasteSubmit}
                   >
-                    解析代码并进入工作台
+                    {t.importView.pasteSubmitBtn}
                   </Button>
                 </div>
               </div>
@@ -317,26 +313,33 @@ export const ImportView: React.FC<ImportViewProps> = ({ onSessionReady }) => {
 
         {samples.length > 0 && (
           <section className={styles.sampleSection}>
-            <div className={styles.sampleTitle}>示例工程测试</div>
+            <div className={styles.sampleTitle}>{t.importView.sampleSectionTitle}</div>
             <div className={styles.sampleList}>
-              {samples.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  disabled={Boolean(busyStatus)}
-                  className={styles.sampleRow}
-                  onClick={() => handleSampleClick(s)}
-                >
-                  <div className={styles.sampleLeft}>
-                    <span className={styles.sampleFile}>{s.fileName}</span>
-                    <span className={styles.sampleDesc}>{s.description}</span>
-                  </div>
-                  <div className={styles.sampleRight}>
-                    <span className={styles.sampleMeta}>{s.metaLabel}</span>
-                    <span className={styles.sampleAction}>载入 →</span>
-                  </div>
-                </button>
-              ))}
+              {samples.map((s) => {
+                const localized = t.importView.samples[s.id];
+                const desc = localized?.description || s.description;
+                const meta = localized?.metaLabel || s.metaLabel;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    disabled={Boolean(busyStatus)}
+                    className={styles.sampleRow}
+                    onClick={() => handleSampleClick(s)}
+                  >
+                    <div className={styles.sampleLeft}>
+                      <span className={styles.sampleFile}>{s.fileName}</span>
+                      <span className={styles.sampleDesc}>{desc}</span>
+                    </div>
+                    <div className={styles.sampleRight}>
+                      <span className={styles.sampleMeta}>{meta}</span>
+                      <span className={styles.sampleAction}>
+                        {t.importView.sampleLoadAction}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </section>
         )}

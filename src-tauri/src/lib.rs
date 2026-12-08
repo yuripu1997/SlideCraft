@@ -53,6 +53,19 @@ struct RuntimeInfoDto {
     is_desktop: bool,
     sandbox_base_url: String,
     browser: Option<BrowserInfo>,
+    system_locale: Option<String>,
+}
+
+fn detect_system_locale() -> Option<String> {
+    for key in ["LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
+        if let Ok(val) = std::env::var(key) {
+            let trimmed = val.trim();
+            if !trimmed.is_empty() {
+                return Some(trimmed.to_string());
+            }
+        }
+    }
+    None
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -389,6 +402,7 @@ fn get_runtime_info(state: State<'_, AppState>) -> RuntimeInfoDto {
         is_desktop: true,
         sandbox_base_url: format!("http://127.0.0.1:{}", state.server.port),
         browser,
+        system_locale: detect_system_locale(),
     }
 }
 
@@ -417,20 +431,20 @@ fn get_samples() -> SamplesResponseDto {
             SampleAttachmentDto {
                 id: "bundle-js-deck".into(),
                 file_name: "ai-strategy-deck.zip".into(),
-                description: "含外部 CSS、ES Module 方向键动态翻页与按需渲染图表".into(),
-                meta_label: "4 个文件".into(),
+                description: "External CSS, ES Module keyboard pagination & lazy ECharts".into(),
+                meta_label: "4 files".into(),
             },
             SampleAttachmentDto {
                 id: "bundle-multi-html".into(),
                 file_name: "multi-html-slides.zip".into(),
-                description: "含 index 导航外壳与 3 张独立子页面 HTML 集合".into(),
-                meta_label: "5 个文件".into(),
+                description: "Index navigation shell with 3 standalone slide HTML files".into(),
+                meta_label: "5 files".into(),
             },
             SampleAttachmentDto {
                 id: "fixture-01".into(),
                 file_name: "glassmorphism-bento.html".into(),
-                description: "毛玻璃卡片、渐变标题与矢量图标单页样张".into(),
-                meta_label: "单文件".into(),
+                description: "Glassmorphism cards, gradient headings & vector SVGs".into(),
+                meta_label: "Single file".into(),
             },
         ],
     }

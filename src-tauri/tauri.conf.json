@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "SlideCraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.slidecraft.studio",
   "build": {
     "beforeDevCommand": "npm run dev:web",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "SlideCraft — 网页演示转原生 PowerPoint",
+        "title": "SlideCraft",
         "width": 1280,
         "height": 840,
         "minWidth": 1024,
@@ -38,7 +38,8 @@
       "icons/icon.ico"
     ],
     "category": "Productivity",
-    "shortDescription": "将 AI 生成的 HTML 演示文稿 1:1 转换为原生可编辑 PowerPoint",
+    "shortDescription": "Convert HTML slide decks 1:1 into natively editable PowerPoint (.pptx)",
+    "longDescription": "SlideCraft is an ultra-lightweight Rust + Tauri 2 desktop compiler that converts any HTML slide presentation (single HTML, ZIP bundle, or folder) 1:1 into natively editable PowerPoint (.pptx) with native OMML math equations, tables, charts, SVG, and animations.",
     "macOS": {
       "minimumSystemVersion": "11.0"
     }

@@ -1,6 +1,6 @@
 {
   "name": "slidecraft-html2ppt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Commercial-grade HTML/Bundle slide deck to editable native OOXML PowerPoint (.pptx) platform",
   "type": "module",
   "main": "./dist/index.js",

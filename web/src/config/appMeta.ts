@@ -1,7 +1,7 @@
 export const APP_META = {
   name: 'SlideCraft',
-  tagline: '将 HTML 演示文稿 1:1 转换为原生可编辑 PowerPoint',
-  version: '0.1.0',
+  tagline: 'Convert HTML slide decks 1:1 into natively editable PowerPoint (.pptx)',
+  version: '0.1.1',
   author: 'yuripu',
   githubOwner: 'yuripu1997',
   githubRepo: 'SlideCraft',

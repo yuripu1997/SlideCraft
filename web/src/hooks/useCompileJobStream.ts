@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CompileJobParams, workspaceApi } from '../api/workspaceApi';
+import { getActiveMessages } from '../i18n/LocaleContext';
 import type { CompileResultPayload } from '../types/domain';
 
 export interface StreamProgressState {
@@ -28,11 +29,12 @@ export function useCompileJobStream(
   }, []);
 
   const runCompileJob = async (params: CompileJobParams, triggerDownload = true) => {
+    const m = getActiveMessages().stream;
     unsubscribeRef.current?.();
     setStreamState({
       active: true,
       percent: 6,
-      detail: '正在启动转换任务...',
+      detail: m.starting,
       error: null,
     });
 
@@ -50,7 +52,7 @@ export function useCompileJobStream(
           setStreamState({
             active: false,
             percent: 100,
-            detail: '已生成 PowerPoint 文件',
+            detail: getActiveMessages().stream.completed,
             error: null,
           });
           onCompleted(ev.result, triggerDownload);
@@ -59,7 +61,7 @@ export function useCompileJobStream(
             active: false,
             percent: 0,
             detail: '',
-            error: ev.error || '转换失败',
+            error: ev.error || getActiveMessages().stream.failed,
           });
         }
       },

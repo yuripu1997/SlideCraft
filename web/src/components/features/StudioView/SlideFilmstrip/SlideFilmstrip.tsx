@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { SlideOrderItem } from '../../../../hooks/useWorkspaceController';
+import { useI18n } from '../../../../i18n/LocaleContext';
 import type { DiscoveredSlidePreview } from '../../../../types/domain';
 import styles from './SlideFilmstrip.module.css';
 
@@ -19,6 +20,7 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
   onSelectSlide,
   onChangeSlideOrder,
 }) => {
+  const { t } = useI18n();
   const slideMap = new Map(slides.map((s) => [s.slideId, s]));
   const checkedCount = slideOrder.filter((s) => s.checked).length;
   const allChecked = checkedCount === slideOrder.length && slideOrder.length > 0;
@@ -55,10 +57,10 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
     <aside className={styles.rail}>
       <div className={styles.header}>
         <span className={styles.headerTitle}>
-          幻灯片 ({checkedCount} / {slideOrder.length} 已选)
+          {t.filmstrip.headerTitle(checkedCount, slideOrder.length)}
         </span>
         <button type="button" className={styles.toggleAllBtn} onClick={handleToggleAll}>
-          {allChecked ? '取消全选' : '全选'}
+          {allChecked ? t.filmstrip.deselectAll : t.filmstrip.selectAll}
         </button>
       </div>
 
@@ -68,6 +70,7 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
           if (!slide) return null;
           const isActive = idx === activeSlideIdx;
           const indexLabel = String(idx + 1).padStart(2, '0');
+          const fallbackTitle = t.filmstrip.slideFallbackTitle(idx + 1);
 
           const cardClasses = [
             styles.card,
@@ -100,7 +103,7 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
                     type="checkbox"
                     className={styles.checkbox}
                     checked={orderItem.checked}
-                    aria-label={`选择第 ${idx + 1} 页`}
+                    aria-label={t.filmstrip.selectSlideAria(idx + 1)}
                     onChange={(e) => handleToggleSingle(idx, e)}
                   />
                   <span className={styles.pageIndex}>{indexLabel}</span>
@@ -111,7 +114,7 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
                     type="button"
                     className={styles.iconBtn}
                     disabled={idx === 0}
-                    title="上移一页"
+                    title={t.filmstrip.moveUp}
                     onClick={(e) => handleMove(idx, -1, e)}
                   >
                     <ArrowUp size={12} />
@@ -120,7 +123,7 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
                     type="button"
                     className={styles.iconBtn}
                     disabled={idx === slideOrder.length - 1}
-                    title="下移一页"
+                    title={t.filmstrip.moveDown}
                     onClick={(e) => handleMove(idx, 1, e)}
                   >
                     <ArrowDown size={12} />
@@ -131,13 +134,13 @@ export const SlideFilmstrip: React.FC<SlideFilmstripProps> = ({
               <div className={styles.thumbWrap}>
                 <img
                   src={slide.thumbnailDataUrl}
-                  alt={slide.title || `第 ${idx + 1} 页`}
+                  alt={slide.title || fallbackTitle}
                   className={styles.thumbImg}
                 />
               </div>
 
-              <div className={styles.slideTitle} title={slide.title}>
-                {slide.title || `第 ${idx + 1} 页`}
+              <div className={styles.slideTitle} title={slide.title || fallbackTitle}>
+                {slide.title || fallbackTitle}
               </div>
             </div>
           );
