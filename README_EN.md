@@ -13,6 +13,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-555555)](https://github.com/yuripu1997/SlideCraft/releases)
 [![Bundle Size](https://img.shields.io/badge/Installer-~3%20MB-2e7d32)](https://github.com/yuripu1997/SlideCraft/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-1C1C1C)](https://linux.do/)
 
 </div>
 
@@ -154,9 +155,10 @@ SlideCraft/
 
 ---
 
-## Author & License
+## Author, Community & License
 
 - **Author**: [yuripu](https://github.com/yuripu1997)
 - **License**: [MIT License](LICENSE)
+- **Community**: [LINUX DO](https://linux.do/)
 
 If SlideCraft saves you hours rebuilding AI-generated slides in PowerPoint, consider giving it a **Star**!

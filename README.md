@@ -13,6 +13,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-555555)](https://github.com/yuripu1997/SlideCraft/releases)
 [![Bundle Size](https://img.shields.io/badge/Installer-~3%20MB-2e7d32)](https://github.com/yuripu1997/SlideCraft/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-1C1C1C)](https://linux.do/)
 
 </div>
 
@@ -154,9 +155,10 @@ SlideCraft/
 
 ---
 
-## 开源协议与作者
+## 开源协议与社区致谢
 
 - **作者**：[yuripu](https://github.com/yuripu1997)
 - **开源协议**：[MIT License](LICENSE)
+- **社区友链**：感谢 [LINUX DO](https://linux.do/) 社区提供开放、友善的技术交流平台。
 
 如果 SlideCraft 对你的汇报与工作流有帮助，欢迎点亮一颗 **Star**！
